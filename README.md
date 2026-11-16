@@ -16,7 +16,7 @@ Self-hosted home server: Docker Compose services behind Tailscale, restic backup
 | `automation/` | Jobs and scripts |
 | `ansible/`, `terraform/` | IaC |
 | `k8s/`, `cicd/` | Kubernetes and pipelines |
-| `devcontainers/`, `dotfiles/` | Dev environment |
+| `devcontainers/` | Dev environment (dotfiles live in a separate repo) |
 | `lab/` | Learning exercises and capstone |
 | `future/` | Not now (gaming) |
 

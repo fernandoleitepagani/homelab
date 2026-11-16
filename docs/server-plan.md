@@ -1,6 +1,6 @@
 # Home server: service choices
 
-Hardware: laptop, i5 11th gen, 24 GB RAM, RTX 3050 Ti Mobile (4 GB VRAM). WiFi only (no ethernet).
+Hardware: laptop, i5 11th gen, 32 GB RAM, 2 TB SSD, RTX 3050 Ti Mobile (4 GB VRAM). WiFi only (no ethernet).
 OS: Omarchy (Arch-based, Hyprland).
 Runtime: Docker + Docker Compose for everything that can run in a container.
 Access: SSH with keys only (direct). Everything else is reachable only through Tailscale.

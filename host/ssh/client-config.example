@@ -1,0 +1,6 @@
+# Append to ~/.ssh/config on the client, then chmod 600 ~/.ssh/config
+Host server
+    HostName <server-LAN-IP-or-tailscale-name>
+    User <user>
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 30
