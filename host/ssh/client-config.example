@@ -1,6 +1,13 @@
 # Append to ~/.ssh/config on the client, then chmod 600 ~/.ssh/config
-Host server
-    HostName <server-LAN-IP-or-tailscale-name>
+# HostName is the Tailscale MagicDNS name, so it works at home and away.
+Host omarchy-tower
+    HostName omarchy-tower
     User <user>
     IdentityFile ~/.ssh/id_ed25519
     ServerAliveInterval 30
+
+# Optional LAN-only backup route (home network only)
+Host omarchy-tower-lan
+    HostName <server-LAN-IP>
+    User <user>
+    IdentityFile ~/.ssh/id_ed25519
