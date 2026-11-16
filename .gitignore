@@ -1,0 +1,13 @@
+.env
+*.env
+!.env.example
+*.pem
+*.key
+id_*
+*.tfstate*
+.terraform/
+*.retry
+secrets/
+data/
+config/
+.DS_Store
