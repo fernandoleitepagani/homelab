@@ -1,3 +1,10 @@
 # Roadmap
 
-0. Repo and decisions  1. Host base  2. Backups  3. Core services  4. Automation  5. Dev and lab
+- [x] SSH hardened (keys only, no root, AllowUsers)
+- [x] Tailscale on server, client, phone; MagicDNS alias `omarchy-tower`
+- [x] Server stays awake with lid closed
+- [ ] Campus test: `tailscale netcheck`, relay vs direct
+- [ ] Docker + Compose, NVIDIA toolkit, storage layout (`host/`)
+- [ ] Backups: restic laptop -> server (`backup/restic`)
+- [ ] Stacks (`compose/`): network, media, files, ops
+- [ ] Automation, Ansible, dev containers, lab (later)
