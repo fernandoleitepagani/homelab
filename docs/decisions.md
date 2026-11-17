@@ -3,22 +3,23 @@
 See `server-plan.md` for the full rationale.
 
 ## Settled
-- Server: gaming laptop, i5 11th gen, 32 GB RAM, RTX 3050 Ti (4 GB), 2 TB SSD, WiFi only.
-- OS: Omarchy (already installed). Update deliberately; it is rolling release.
+- Server: gaming laptop, i5 11th gen, 32 GB RAM, RTX 3050 Ti (4 GB), WiFi only. OS on a 128 GB SSD; a 2 TB SSD is formatted and mounted at `/srv`.
+- OS: Omarchy. Update deliberately; it is rolling release.
 - Dotfiles: separate repo, not tracked here.
-
-- Compose: one `compose.yaml` per stack, written by hand (learning goal). Layout and reasons in `compose/README.md`.
-- Jellyfin is its own stack, separate from the arr/download stack.
-- Immich for photos; Nextcloud not used (overlaps Syncthing, FileBrowser, Samba).
-- Paths written directly in compose files; only secrets go in untracked env files.
-- No custom hostname for now; the MagicDNS name `omarchy-tower` is enough.
-- Storage: OS on a 128 GB SSD, 2 TB SSD not yet mounted. Compose files are drafted on the laptop first; nothing deployed until `/srv` is on the 2 TB disk.
-
-- No music: Lidarr and Navidrome dropped (reversed the earlier Navidrome decision in `server-plan.md`).
+- Remote access: SSH (keys only) plus Tailscale. CGNAT checked; Tailscale works on the college WiFi, so no fallback is needed for now.
+- Docker `data-root` moves to `/srv/docker` on the 2 TB disk (`host/docker/`).
+- Compose: one `compose.yaml` per stack, written by hand. Layout and reasons in `compose/README.md`.
+- Implementation order: 1 Immich, 2 Pi-hole, then the rest.
+- Dropped: Caddy, FileBrowser, FreshRSS (the last two to be replaced, TBD), Lidarr, Navidrome (no music), NZBGet (no usenet).
+- Added: Grafana and Uptime Kuma (in `network`), Home Assistant (in `ops`; planned, not implemented now).
+- VPN: Gluetun stays commented out for now; qBittorrent runs without a VPN.
+- All images use `latest` (Immich's Redis and Postgres are digest-pinned as upstream requires).
+- Immich for photos; Nextcloud not used.
+- Paths written directly in compose files; only secrets go in untracked `.env` files.
+- No custom hostname; the MagicDNS name `omarchy-tower` is enough.
 
 ## Open
-- Mount and format the 2 TB disk; decide whether to move Docker's `data-root` to it.
-- VPN provider for Gluetun.
-- AI-memory server: spec needed.
-- CGNAT check (decides whether direct SSH with port forward works).
-- Remote access from campus WiFi: Tailscale may be blocked. Fallbacks: DERP over 443, sshd on 443, VPS reverse tunnel, phone hotspot.
+- AI-memory server: dealt with later (needs a spec).
+- Replacements for FileBrowser and FreshRSS.
+- Grafana data source (Prometheus?) before deploying Grafana.
+- VPN provider, when the VPN is enabled.

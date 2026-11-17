@@ -17,10 +17,9 @@ Status: decisions below. Next step is the Docker Compose layout.
 
 ## Files and docs
 - Syncthing
-- FileBrowser
 - Samba
-- FreshRSS
 - Immich
+- Dropped: FileBrowser and FreshRSS (to be replaced, TBD)
 
 ## Backup
 - Restic: backs up the laptop to a repository on the server over SFTP (via SSH). Encrypted, deduplicated, snapshots. Scheduled with a systemd timer on the laptop (Backrest or resticprofile are optional helpers).
@@ -32,11 +31,13 @@ Status: decisions below. Next step is the Docker Compose layout.
 ## Ops (minimal)
 - VM desktops for openbot/grokbot/hermes
 - Homepage: dashboard
+- Grafana and Uptime Kuma (in the `network` stack)
+- Home Assistant (planned, not implemented now)
 
 ## Access and networking
 - SSH: key-only. In `sshd_config`: `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `PermitRootLogin no`, `AllowUsers <user>`. Keep the private key on the laptop, protected by a passphrase and ssh-agent.
 - Direct SSH needs: a router port forward, a stable way to find the home IP (dynamic DNS), and an ISP that does not use CGNAT. Check the CGNAT point first.
-- Tailscale: all other services (Jellyfin, Pi-hole, Caddy sites, etc.). Nothing else is forwarded on the router.
+- Tailscale: all other services (Jellyfin, Pi-hole, etc.). Nothing else is forwarded on the router.
 
 ## Remote development (the server is the dev machine)
 Goal: work on the server most of the time. The laptop is a terminal.
@@ -68,7 +69,7 @@ Goal: offload work to the server, close the laptop, collect results later.
 ## Container tooling: when to use which
 | Tool | Role here | Use it for |
 |---|---|---|
-| Docker + Compose | Runtime for all services | Jellyfin, arr stack, Pi-hole, Caddy, Immich, etc. |
+| Docker + Compose | Runtime for all services | Jellyfin, arr stack, Pi-hole, Immich, etc. |
 | Dev containers | Dev environments on top of Docker | Per-project toolchains and agent sandboxes. A spec, not a runtime. |
 | Podman | Phase 1 learning only | Rootless, daemonless, Quadlet/systemd, `podman generate kube`. Not used for the main stack. |
 
@@ -127,7 +128,7 @@ One repo that combines everything: a push triggers CI, which builds and scans an
 ## Future / not now
 - Cloud gaming: Sunshine + Moonlight over Tailscale. Not part of this run.
 - Offsite backup of the server's own data to a cloud target (restic to B2/S3). Not part of this run.
-- Paperless-ngx and Home Assistant: not worth investing in now.
+- Paperless-ngx: not worth investing in now.
 
 ## Notes and risks
 - Syncthing is sync, not backup. It replicates deletions.

@@ -1,0 +1,59 @@
+# Based on the official Immich compose file (https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml).
+# Re-check that file when upgrading; the release notes say when it changes.
+name: immich
+
+services:
+  immich-server:
+    container_name: immich_server
+    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    volumes:
+      - /srv/data/immich/library:/data # photos and videos (uploads)
+      - /etc/localtime:/etc/localtime:ro
+    env_file:
+      - .env
+    ports:
+      - 2283:2283
+    depends_on:
+      - redis
+      - database
+    restart: unless-stopped
+    healthcheck:
+      disable: false
+
+  immich-machine-learning:
+    container_name: immich_machine_learning
+    # CPU image. For the GPU use the `-cuda` tag (see docs/ in this folder); the RTX 3050 Ti has 4 GB VRAM
+    # shared with Jellyfin's transcoding, so CPU is the safe default.
+    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
+    volumes:
+      - /srv/data/immich/model-cache:/cache
+    env_file:
+      - .env
+    environment:
+      MACHINE_LEARNING_MODEL_REVISION: v2
+    restart: unless-stopped
+    healthcheck:
+      disable: false
+
+  redis:
+    container_name: immich_redis
+    image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
+    healthcheck:
+      test: redis-cli ping | grep -q PONG || exit 1
+    restart: unless-stopped
+
+  database:
+    container_name: immich_postgres
+    # Pinned by digest on purpose: Immich requires this exact Postgres build (VectorChord extension).
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_DB: ${DB_DATABASE_NAME}
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+    volumes:
+      - /srv/data/immich/postgres:/var/lib/postgresql/data # must be a local disk (SSD), not a network share
+    shm_size: 128mb
+    restart: unless-stopped
+    healthcheck:
+      disable: false

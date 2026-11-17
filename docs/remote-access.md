@@ -19,7 +19,7 @@
 1. `sudo pacman -S --needed tailscale && sudo systemctl enable --now tailscaled && sudo tailscale up`
 2. Disable key expiry for the server in the admin console.
 3. Installed on client and phone; alias `omarchy-tower` uses the MagicDNS name `omarchy-tower`.
-4. Campus test: `tailscale netcheck`, `tailscale status` (relay vs direct), `ssh server`.
+4. Campus test done: Tailscale works on the college WiFi.
 
-## If Tailscale is blocked on campus
+## If Tailscale is ever blocked on campus (not needed so far)
 DERP over 443 usually works. Fallbacks, in order: phone hotspot, own DERP relay on a VPS, sshd on 443 or reverse tunnel to a VPS.
