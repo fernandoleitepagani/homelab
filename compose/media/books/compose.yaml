@@ -1,0 +1,34 @@
+services:
+  # Audiobooks and podcasts. Needs write access: it downloads podcast episodes.
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    container_name: audiobookshelf
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ}
+      - AUDIOBOOKSHELF_UID=${PUID}
+      - AUDIOBOOKSHELF_GID=${PGID}
+    volumes:
+      - /srv/data/audiobookshelf/config:/config
+      - /srv/data/audiobookshelf/metadata:/metadata
+      - /srv/media/audiobooks:/audiobooks
+      - /srv/media/podcasts:/podcasts
+    ports:
+      - 13378:80
+
+  # Ebook library (OPDS, Kindle/KOReader sync). Anything dropped in the ingest folder is
+  # imported into the library automatically, then removed from ingest.
+  calibre-web-automated:
+    image: crocodilus/calibre-web-automated:latest
+    container_name: calibre-web-automated
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - /srv/data/calibre-web-automated:/config
+      - /srv/media/books/ingest:/cwa-book-ingest
+      - /srv/media/books/library:/calibre-library
+    ports:
+      - 8083:8083

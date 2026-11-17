@@ -9,11 +9,10 @@ Status: decisions below. Next step is the Docker Compose layout.
 
 ## Media
 - Jellyfin: movies and TV (NVENC transcoding)
-- Arr stack: Sonarr, Radarr, Lidarr, Prowlarr, Bazarr. No adult-content arrs (Whisparr), no Tdarr.
+- Arr stack: Sonarr, Radarr, Prowlarr, Bazarr. No adult-content arrs (Whisparr), no Tdarr.
 - qBittorrent (run it behind a VPN container such as Gluetun)
 - Jellyseerr: requests
 - Audiobookshelf: audiobooks and podcasts
-- Music: Navidrome (not Jellyfin), see decision below
 - Ebooks: Calibre-Web-Automated (OPDS, Kindle/KOReader sync, watch-folder import). Books are added manually or through its book downloader. Booklore is a newer option, not yet evaluated.
 
 ## Files and docs
@@ -117,7 +116,6 @@ One repo that combines everything: a push triggers CI, which builds and scans an
 - Run experiments in VMs, not on the production services above.
 
 ## Decisions
-- Music: Navidrome over Jellyfin. It is built for music (gapless, scrobbling, playlists, smart libraries) and works with many Subsonic clients (Symfonium, Feishin, DSub). Jellyfin's music support is basic.
 - Ebooks: Calibre-Web-Automated for a novel/ebook library.
 - OS: Omarchy.
 - Backup: restic from the laptop to the server over SFTP. Server data to the cloud is a future implementation.
