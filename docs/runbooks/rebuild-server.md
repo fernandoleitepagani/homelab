@@ -1,6 +1,6 @@
 # Runbook: rebuild the server from scratch
 
-For a dead system disk, a fresh Omarchy install, or moving to new hardware. Later this is replaced by the Ansible roles (`ansible/`). Config and data live in `/srv/data` and `/srv/media` on the 2 TB disk, so if that disk survived, most state is intact.
+For a dead system disk, a fresh Omarchy install, or moving to new hardware. Config and data live in `/srv/data` and `/srv/media` on the 2 TB disk, so if that disk survived, most state is intact.
 
 1. **Install Omarchy** on the system disk.
 2. **Mount the 2 TB disk at `/srv`** (fstab by UUID, option `nofail`). If it survived, keep its data; do not format it.

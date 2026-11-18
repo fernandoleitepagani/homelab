@@ -3,15 +3,15 @@
 Hardware: laptop, i5 11th gen, 32 GB RAM, 2 TB SSD, RTX 3050 Ti Mobile (4 GB VRAM). WiFi only (no ethernet).
 OS: Omarchy (Arch-based, Hyprland).
 Runtime: Docker + Docker Compose for everything that can run in a container.
-Access: SSH with keys only, reached over Tailscale (`ssh omarchy-tower`). No router access, so nothing is forwarded to the internet. Everything else is reachable only through Tailscale.
+Access: SSH with keys only, reached over Tailscale (`ssh omarchy-tower`). No router access, so nothing is forwarded to the internet. From outside the home, everything is reachable only through Tailscale; on the home LAN the services are also reachable directly by IP and port (no firewall).
 
 Status: SSH and Tailscale are done; the Docker Compose stacks are written and waiting to be deployed. See `roadmap.md`.
 
 ## Media
 - Jellyfin: movies and TV (NVENC transcoding)
 - Arr stack: Sonarr, Radarr, Prowlarr, Bazarr. No adult-content arrs (Whisparr), no Tdarr.
-- qBittorrent (run it behind a VPN container such as Gluetun)
-- Jellyseerr: requests
+- qBittorrent (no VPN for now; Gluetun is in the compose file, commented out)
+- Seerr: requests (successor to Jellyseerr)
 - Audiobookshelf: audiobooks and podcasts
 - Ebooks: Calibre-Web-Automated (OPDS, Kindle/KOReader sync, watch-folder import). Books are added manually or through its book downloader. Booklore is a newer option, not yet evaluated.
 
@@ -22,23 +22,25 @@ Status: SSH and Tailscale are done; the Docker Compose stacks are written and wa
 
 ## Ops (minimal)
 - Homepage: dashboard
-- Grafana and Uptime Kuma (in the `network` stack)
+- Uptime Kuma (in the `network` stack)
 - Home Assistant (planned, not implemented now)
 
 ## Access and networking
 - SSH: key-only. In `sshd_config`: `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `PermitRootLogin no`, `AllowUsers <user>`. Keep the private key on the laptop, protected by a passphrase and ssh-agent.
 - No direct SSH from the internet: there is no router access, so there is no port forward. SSH is reached over Tailscale only.
-- Tailscale: all other services (Jellyfin, etc.). Nothing else is forwarded on the router.
+- Tailscale: how every service is reached from outside the home. Nothing is forwarded on the router.
 
 ## Remote development (the server is the dev machine)
 Goal: work on the server most of the time. The laptop is a terminal.
 
-- Connect with `ssh server`, then `tmux`, then editor (Neovim/Helix) and Claude Code. Sessions survive disconnects.
-- VS Code Remote-SSH from the laptop is an option: editor on the laptop, files, terminals and builds on the server.
+- Connect with `ssh omarchy-tower`, then `tmux` and Claude Code. Sessions survive disconnects.
+
+### Dotfiles
+- chezmoi: dotfiles live in a **separate repository** (not this one), applied to the laptop and the server and into dev containers. Version only config you changed on purpose, so Omarchy updates do not conflict.
 
 ### Dev containers
 - The standard is the Dev Container spec (`devcontainer.json`, containers.dev), supported by VS Code Dev Containers, GitHub Codespaces and the reference `devcontainer` CLI.
-- Chosen implementation: `devcontainer.json` + the `devcontainer` CLI on the server (headless, scriptable, runs on Docker), and VS Code Dev Containers over Remote-SSH when using VS Code. DevPod is unmaintained, so avoid it.
+- Chosen implementation: `devcontainer.json` + the `devcontainer` CLI on the server (headless, scriptable, runs on Docker). DevPod is unmaintained, so avoid it.
 - One dev container per project holds that project's toolchain. It also acts as the agent sandbox (see below).
 
 
@@ -76,6 +78,5 @@ Rule: Docker for services, dev containers for projects.
 - Paperless-ngx: not worth investing in now.
 
 ## Notes and risks
-- Syncthing is sync, not backup. It replicates deletions.
 - Omarchy is a rolling-release Arch system. Updates can break things, so update deliberately.
-- qBittorrent runs without a VPN for now (Gluetun is commented out). Peers see the home IP and the ISP can see the traffic. Accepted risk; mitigations: speed limits (WiFi only), a strong WebUI password, WebUI reachable only over Tailscale. Enabling the VPN later is documented in `compose/media/compose.yaml`.
+- qBittorrent runs without a VPN for now (Gluetun is commented out). Peers see the home IP and the ISP can see the traffic. Accepted risk; mitigations: speed limits (WiFi only), a strong WebUI password, WebUI not exposed to the internet (no port forward; reachable from the home LAN and Tailscale). Enabling the VPN later is documented in `compose/media/compose.yaml`.

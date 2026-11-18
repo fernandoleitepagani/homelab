@@ -16,7 +16,7 @@ Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-17 (nothing below has
   ```
 - [ ] **3. Create the folders:**
   ```
-  sudo mkdir -p /srv/data/immich/{library,postgres,model-cache} /srv/data/{grafana,uptime-kuma} /srv/data/nextcloud/{db,html,data}
+  sudo mkdir -p /srv/data/immich/{library,postgres,model-cache} /srv/data/uptime-kuma /srv/data/nextcloud/{db,html,data}
   sudo mkdir -p /srv/data/{jellyfin/config,jellyfin/cache,qbittorrent,prowlarr,sonarr,radarr,bazarr,seerr,audiobookshelf/config,audiobookshelf/metadata,calibre-web-automated}
   sudo mkdir -p /srv/media/{torrents,movies,tv_shows,audiobooks,podcasts} /srv/media/books/{library,ingest}
   sudo chown -R $USER:$USER /srv/data /srv/media
@@ -27,7 +27,7 @@ Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-17 (nothing below has
   ```
   cd compose/files/immich  && cp .env.example .env   # DB_PASSWORD (openssl rand -hex 16)
   cd compose/files/nextcloud && cp .env.example .env  # set the passwords
-  cd compose/network       && cp .env.example .env   # GRAFANA_PASSWORD, PUID/PGID
+  cd compose/network       && cp .env.example .env
   cd compose/ops           && cp .env.example .env   # PUID/PGID (./homepage must belong to this user)
   cd compose/media         && cp .env.example .env   # PUID/PGID: id -u && id -g
   cd compose/media/books   && cp .env.example .env   # same values (or: ln -s ../.env .env)
@@ -42,8 +42,8 @@ For each: `cd` into the folder, `docker compose config`, `docker compose up -d`,
 - [ ] **3. Jellyfin** (`compose/media/jellyfin`): `http://omarchy-tower:8096`.
 - [ ] **4. Media stack** (`compose/media`): qBittorrent 8080, Prowlarr 9696, Sonarr 8989, Radarr 7878, Bazarr 6767, Seerr 5055.
 - [ ] **5. Books** (`compose/media/books`): Audiobookshelf 13378, Calibre-Web-Automated 8083.
-- [ ] **6. Grafana and Uptime Kuma** (`compose/network`): Grafana 3000, Uptime Kuma 3001.
-- [ ] **7. Homepage** (`compose/ops`): `http://omarchy-tower:3002`.
+- [ ] **6. Uptime Kuma** (`compose/network`): `http://omarchy-tower:3001`.
+- [ ] **7. Homepage** (`compose/ops`): `http://omarchy-tower:3000`.
 
 ## C. Configure the apps after first start
 - [ ] Jellyfin: add the libraries (`/movies`, `/tv_shows`), Dashboard > Playback > enable NVENC; check with `nvidia-smi` while transcoding.
@@ -53,21 +53,18 @@ For each: `cd` into the folder, `docker compose config`, `docker compose up -d`,
 - [ ] CWA: change the default login immediately.
 - [ ] Nextcloud: Background jobs = Cron; install Calendar, Contacts, Tasks, Notes; fix the Overview warnings (see its README).
 - [ ] Uptime Kuma: add an HTTP monitor per service.
-- [ ] Grafana: add a data source when one exists.
 
 ## D. Still pending (as of 2026-11-17; update as items are done)
 | Area | Item |
 |---|---|
 | Server (blocks everything) | Part A steps 1-5 |
-| Deploy | Part B: Immich, Nextcloud, Jellyfin, media, books, Grafana and Uptime Kuma, Homepage |
+| Deploy | Part B: Immich, Nextcloud, Jellyfin, media, books, Uptime Kuma, Homepage |
 | After deploying | Part C: configure the apps |
 | Tailscale | Disable key expiry for the laptop and phone (`docs/remote-access.md`); the server is done |
 | Repo | Commit the pending changes; push the unpushed local commits |
-| Decisions | Grafana data source |
-| Tailscale ACL | Decide whether to restrict which devices can reach which (default: every device reaches everything) |
-| Remote development | tmux, editor (Neovim/Helix) and Claude Code on the server; dev containers (`devcontainers/` is a stub); agent sandbox with a scoped GitHub token |
+| On hold | Dev containers and the agent sandbox (plan in `docs/devcontainers-plan.md`), tmux and Claude Code on the server |
 | To verify on first run | Homepage icon name for Seerr, Homepage allowed-hosts value for the URL you actually use |
-| Later | Home Assistant, AI-memory server, VPN for qBittorrent (Gluetun is commented out), Ansible roles, cloud gaming (Sunshine/Moonlight) |
+| Later | Home Assistant, AI-memory server, VPN for qBittorrent (Gluetun is commented out), cloud gaming (Sunshine/Moonlight) |
 | Not planned for now | Samba, FileBrowser, FreshRSS, Syncthing, Caddy, Lidarr/Navidrome, NZBGet |
 
 ## E. Log (newest first; add a line when you do something)

@@ -13,7 +13,7 @@ All services run as Docker Compose stacks. One folder per stack, one `compose.ya
 | Path | Services | Status | Why this grouping |
 |---|---|---|---|
 | `files/immich/` | Immich (server, machine-learning, Postgres, Redis) | **written** (order 1) | Own file: several containers, own database, heavy |
-| `network/` | Grafana, Uptime Kuma | written | Dashboards and uptime monitoring. Grafana has no data source yet |
+| `network/` | Uptime Kuma | written | Uptime monitoring |
 | `media/jellyfin/` | Jellyfin | written | Own file: needs the GPU; restarting the arr apps must not interrupt streaming |
 | `media/compose.yaml` | qBittorrent, Prowlarr, Sonarr, Radarr, Bazarr, Seerr (Gluetun commented out) | written | One file so the apps share a network and reach each other by service name |
 | `media/books/` | Audiobookshelf, Calibre-Web-Automated | written | Small, independent apps |
@@ -21,7 +21,7 @@ All services run as Docker Compose stacks. One folder per stack, one `compose.ya
 | `ops/` | Homepage (written), Home Assistant (planned) | Homepage written | Homepage reads the other services. Home Assistant is planned, not being implemented now |
 | `ai-memory/` | TBD | later | Needs a spec |
 
-Implementation order: **1. Immich**, then the other written stacks (Jellyfin, media, books, Grafana/Uptime Kuma with `network`, Homepage last).
+Implementation order: **1. Immich**, then the other written stacks (Jellyfin, media, books, Uptime Kuma with `network`, Homepage last).
 
 ## Conventions and reasons
 - **`compose.yaml`** (not `docker-compose.yml`): the name the Compose spec prefers; found without `-f`.
@@ -30,8 +30,8 @@ Implementation order: **1. Immich**, then the other written stacks (Jellyfin, me
 - **One shared `/data` mount** (`/srv/media:/data`) in qBittorrent, Sonarr, Radarr and Bazarr, so downloads and library are on one filesystem and imports are hardlinks, not copies.
 - **No usenet, no music:** NZBGet, Lidarr and Navidrome were dropped.
 - **No Caddy:** dropped. Services are reached directly by `http://omarchy-tower:<port>` over Tailscale.
-- **No VPN for now (user choice):** Gluetun is kept commented out in `media/compose.yaml` with instructions to re-enable it. qBittorrent runs directly, so peers see the home IP. Set speed limits (the server is WiFi only) and keep its WebUI on Tailscale.
-- **Secrets never in git:** passwords (Immich DB, Grafana) live in untracked `.env` files; only `.env.example` is committed. Paths are not secret and are written directly in the YAML.
+- **No VPN for now (user choice):** Gluetun is kept commented out in `media/compose.yaml` with instructions to re-enable it. qBittorrent runs directly, so peers see the home IP. Set speed limits (the server is WiFi only); its WebUI is reachable from the home LAN and Tailscale, never forwarded to the internet.
+- **Secrets never in git:** passwords (Immich DB, Nextcloud) live in untracked `.env` files; only `.env.example` is committed. Paths are not secret and are written directly in the YAML.
 - **Service data under `/srv/data/<service>`**, media under `/srv/media`.
 - **Tailscale and SSH stay on the host**, not in Docker.
 - **Bind mounts need a leading `/` (or `./`).** `srv/data/x:/config` without it is read as a named volume and fails.

@@ -53,10 +53,6 @@
         description: Photos and videos
 
 - Network and monitoring:
-    - Grafana:
-        icon: grafana.png
-        href: http://omarchy-tower:3000
-        description: Dashboards
     - Uptime Kuma:
         icon: uptime-kuma.png
         href: http://omarchy-tower:3001

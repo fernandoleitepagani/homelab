@@ -1,20 +1,5 @@
-# Network stack: Grafana (dashboards), Uptime Kuma (up/down monitoring). Caddy was dropped.
+# Network stack: Uptime Kuma (up/down monitoring). Caddy was dropped.
 services:
-  # Dashboards. No data source yet: add one (e.g. Prometheus) in the UI when it exists.
-  grafana:
-    container_name: grafana
-    image: grafana/grafana:latest
-    user: ${PUID}:${PGID}
-    environment:
-      - TZ=${TZ}
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD} # first-run admin password, from .env
-    volumes:
-      - /srv/data/grafana:/var/lib/grafana
-    ports:
-      - 3000:3000 # http://omarchy-tower:3000
-    restart: unless-stopped
-
   # Uptime monitoring of the other services. Tag :2 on purpose: `latest` still points to a different
   # (older) major version and the project's README recommends :2.
   uptime-kuma:
