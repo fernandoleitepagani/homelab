@@ -18,8 +18,8 @@ All services run as Docker Compose stacks. One folder per stack, one `compose.ya
 | `media/compose.yaml` | qBittorrent, Prowlarr, Sonarr, Radarr, Bazarr, Seerr (Gluetun commented out) | written | One file so the apps share a network and reach each other by service name |
 | `media/books/` | Audiobookshelf, Calibre-Web-Automated | written | Small, independent apps |
 | `files/nextcloud/` | Nextcloud app, Postgres, Redis, cron | written | Official image + Compose over plain HTTP (AIO needs a domain and HTTPS) |
-| `ops/` | Homepage (written), Home Assistant (planned) | Homepage written | Homepage reads the other services. Home Assistant is planned, not being implemented now |
-| `ai-memory/` | TBD | later | Needs a spec |
+| `ops/` | Homepage (written), Home Assistant (planned, `docs/later-plans.md`) | Homepage written | Homepage reads the other services. Home Assistant is planned, not being implemented now |
+| `ai-memory/` | akitaonrails/ai-memory | later | Plan in `docs/later-plans.md` |
 
 Implementation order: **1. Immich**, then the other written stacks (Jellyfin, media, books, Uptime Kuma with `network`, Homepage last).
 

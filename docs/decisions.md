@@ -28,3 +28,8 @@ See `server-plan.md` for the full rationale.
 - AI-memory server: dealt with later (needs a spec).
 - Home Assistant: planned in `ops`, not implemented now.
 - VPN provider, when the VPN is enabled.
+
+## 2026-11-18, first deployment
+- Docker's containerd image store keeps image layers in `/var/lib/containerd`, which `data-root` does not move; it filled the 128 GB OS disk. containerd's `root` is now `/srv/containerd` (`host/docker/README.md`).
+- Omarchy's `ufw` is active; web ports are opened for the `tailscale0` interface only. LAN access is optional and documented in `host/README.md`.
+- Sonarr/Radarr import by hardlink from `/data/torrents`; qBittorrent never writes into the libraries.

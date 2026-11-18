@@ -37,38 +37,40 @@ Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-17 (nothing below has
 ## B. Deploy the stacks, in order
 For each: `cd` into the folder, `docker compose config`, `docker compose up -d`, `docker compose logs -f`, then open the URL.
 
-- [ ] **1. Immich** (`compose/files/immich`): `http://omarchy-tower:2283`. Create the admin account, connect the phone app, check the scheduled database backup job is enabled.
-- [ ] **2. Nextcloud** (`compose/files/nextcloud`): `http://omarchy-tower:8082`; first start takes a minute (`docker compose logs -f app`).
-- [ ] **3. Jellyfin** (`compose/media/jellyfin`): `http://omarchy-tower:8096`.
-- [ ] **4. Media stack** (`compose/media`): qBittorrent 8080, Prowlarr 9696, Sonarr 8989, Radarr 7878, Bazarr 6767, Seerr 5055.
-- [ ] **5. Books** (`compose/media/books`): Audiobookshelf 13378, Calibre-Web-Automated 8083.
-- [ ] **6. Uptime Kuma** (`compose/network`): `http://omarchy-tower:3001`.
-- [ ] **7. Homepage** (`compose/ops`): `http://omarchy-tower:3000`.
+- [x] **1. Immich** (`compose/files/immich`): `http://omarchy-tower:2283`. Create the admin account, connect the phone app, check the scheduled database backup job is enabled.
+- [x] **2. Nextcloud** (`compose/files/nextcloud`): `http://omarchy-tower:8082`; first start takes a minute (`docker compose logs -f app`).
+- [x] **3. Jellyfin** (`compose/media/jellyfin`): `http://omarchy-tower:8096`.
+- [x] **4. Media stack** (`compose/media`): qBittorrent 8080, Prowlarr 9696, Sonarr 8989, Radarr 7878, Bazarr 6767, Seerr 5055.
+- [x] **5. Books** (`compose/media/books`): Audiobookshelf 13378, Calibre-Web-Automated 8083.
+- [x] **6. Uptime Kuma** (`compose/network`): `http://omarchy-tower:3001`.
+- [x] **7. Homepage** (`compose/ops`): `http://omarchy-tower:3000`.
 
 ## C. Configure the apps after first start
-- [ ] Jellyfin: add the libraries (`/movies`, `/tv_shows`), Dashboard > Playback > enable NVENC; check with `nvidia-smi` while transcoding.
-- [ ] Radarr / Sonarr: root folders `/data/movies` and `/data/tv_shows`; add qBittorrent as `qbittorrent:8080`; connect Prowlarr as `prowlarr:9696`.
-- [ ] qBittorrent: speed limits (WiFi only), strong WebUI password, default save path `/data/torrents`.
-- [ ] Seerr: connect Jellyfin, Radarr, Sonarr.
-- [ ] CWA: change the default login immediately.
-- [ ] Nextcloud: Background jobs = Cron; install Calendar, Contacts, Tasks, Notes; fix the Overview warnings (see its README).
-- [ ] Uptime Kuma: add an HTTP monitor per service.
+All done on 2026-11-18. Notes worth keeping (more in `compose/media/README.md`):
+- [x] Jellyfin: libraries `/movies`, `/tv_shows`; NVENC enabled (GPU visible with `docker exec jellyfin nvidia-smi`).
+- [x] Radarr / Sonarr: root folders `/data/movies` and `/data/tv_shows`; qBittorrent as `qbittorrent:8080`; Prowlarr as `prowlarr:9696`.
+- [x] qBittorrent: own login; **default save path must be `/data/torrents`** (the default `/downloads` is not mounted and every torrent errors); excluded file names `*.exe` etc.
+- [x] Prowlarr: authentication on first run; indexers added.
+- [x] Seerr and Bazarr connected.
+- [x] CWA default login changed; Audiobookshelf, Immich, Nextcloud (Cron, apps) set up.
+- [x] Uptime Kuma monitors added.
 
-## D. Still pending (as of 2026-11-17; update as items are done)
+## D. Still pending (as of 2026-11-18; update as items are done)
 | Area | Item |
 |---|---|
-| Server (blocks everything) | Part A steps 1-5 |
-| Deploy | Part B: Immich, Nextcloud, Jellyfin, media, books, Uptime Kuma, Homepage |
-| After deploying | Part C: configure the apps |
-| Tailscale | Disable key expiry for the laptop and phone (`docs/remote-access.md`); the server is done |
-| Repo | Commit the pending changes; push the unpushed local commits |
-| On hold | Dev containers and the agent sandbox (plan in `docs/devcontainers-plan.md`), tmux and Claude Code on the server |
-| To verify on first run | Homepage icon name for Seerr, Homepage allowed-hosts value for the URL you actually use |
-| Later | Home Assistant, AI-memory server, VPN for qBittorrent (Gluetun is commented out), cloud gaming (Sunshine/Moonlight) |
+| Backups | Nothing is backed up yet (biggest open risk); needs a plan |
+| qBittorrent | No VPN (Gluetun is commented out) |
+| Updates | `latest` tags: read `update-stacks.md` before updating |
+| LAN access | Optional ufw LAN rule (`host/README.md`); set passwords first, never on campus WiFi |
+| On hold | Dev containers and the agent sandbox (`docs/devcontainers-plan.md`), tmux and Claude Code on the server |
+| Later | Home Assistant, AI-memory server, cloud gaming: plans in `docs/later-plans.md` |
 | Not planned for now | Samba, FileBrowser, FreshRSS, Syncthing, Caddy, Lidarr/Navidrome, NZBGet |
 
 ## E. Log (newest first; add a line when you do something)
 | Date | What | Notes |
 |---|---|---|
+| 2026-11-18 | App setup (part C) finished; media chain works end to end | qBittorrent errored until its default save path was `/data/torrents`; two fake `.exe` releases deleted and blocklisted; Prowlarr asked for authentication on first run |
+| 2026-11-18 | Homepage reachable over Tailscale | Needed `ufw allow in on tailscale0` (Omarchy firewall blocks the web ports). Images had filled the OS disk: containerd storage moved to `/srv/containerd` (see `host/docker/README.md`). Nextcloud cron restarted after the containerd move |
+| 2026-11-18 | All seven stacks started and Up (B 1-7); Jellyfin GPU check passed (`nvidia-smi` works in the container) | Bazarr first pull timed out on lscr.io, worked on retry. App setup (C) pending |
 | 2026-11-18 | Part A steps 1-5 done; Tailscale key expiry disabled; stack start (B) in progress | GPU test and app setup pending |
 | 2026-11-17 | Checklist created | nothing done on the server yet |
