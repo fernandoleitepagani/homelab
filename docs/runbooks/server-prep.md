@@ -6,15 +6,15 @@ Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-17 (nothing below has
 
 ## A. Server prep (do once, in order)
 
-- [ ] **1. Move Docker's data-root to `/srv/docker`.** Follow `host/docker/README.md`; verify `docker info | grep 'Docker Root Dir'` prints `/srv/docker`. The same `daemon.json` also sets log rotation.
-- [ ] **2. NVIDIA container toolkit** (needed for Jellyfin's `runtime: nvidia`):
+- [x] **1. Move Docker's data-root to `/srv/docker`.** Follow `host/docker/README.md`; verify `docker info | grep 'Docker Root Dir'` prints `/srv/docker`. The same `daemon.json` also sets log rotation.
+- [x] **2. NVIDIA container toolkit** (needed for Jellyfin's `runtime: nvidia`):
   ```
   sudo pacman -S --needed nvidia-container-toolkit
   sudo nvidia-ctk runtime configure --runtime=docker   # merges into daemon.json; keep data-root and log settings
   sudo systemctl restart docker
   docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi   # must show the RTX 3050 Ti
   ```
-- [ ] **3. Create the folders:**
+- [x] **3. Create the folders:**
   ```
   sudo mkdir -p /srv/data/immich/{library,postgres,model-cache} /srv/data/uptime-kuma /srv/data/nextcloud/{db,html,data}
   sudo mkdir -p /srv/data/{jellyfin/config,jellyfin/cache,qbittorrent,prowlarr,sonarr,radarr,bazarr,seerr,audiobookshelf/config,audiobookshelf/metadata,calibre-web-automated}
@@ -23,7 +23,7 @@ Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-17 (nothing below has
   sudo chown -R 33:33 /srv/data/nextcloud/html /srv/data/nextcloud/data   # Nextcloud runs as www-data (uid 33)
   ```
   Do not change the ownership of `/srv/data/immich/postgres` after Immich has started (Postgres manages its own permissions; its container user is 999).
-- [ ] **4. Create each stack's `.env`** from its `.env.example` (`.env` files are git-ignored; never commit them):
+- [x] **4. Create each stack's `.env`** from its `.env.example` (`.env` files are git-ignored; never commit them):
   ```
   cd compose/files/immich  && cp .env.example .env   # DB_PASSWORD (openssl rand -hex 16)
   cd compose/files/nextcloud && cp .env.example .env  # set the passwords
@@ -32,7 +32,7 @@ Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-17 (nothing below has
   cd compose/media         && cp .env.example .env   # PUID/PGID: id -u && id -g
   cd compose/media/books   && cp .env.example .env   # same values (or: ln -s ../.env .env)
   ```
-- [ ] **5. Get the repo on the server:** push from the laptop (`git push`), then on the server `git clone git@github.com:fernandoleitepagani/homelab.git` (needs a GitHub key or HTTPS login on the server).
+- [x] **5. Get the repo on the server:** push from the laptop (`git push`), then on the server `git clone git@github.com:fernandoleitepagani/homelab.git` (needs a GitHub key or HTTPS login on the server).
 
 ## B. Deploy the stacks, in order
 For each: `cd` into the folder, `docker compose config`, `docker compose up -d`, `docker compose logs -f`, then open the URL.
@@ -70,4 +70,5 @@ For each: `cd` into the folder, `docker compose config`, `docker compose up -d`,
 ## E. Log (newest first; add a line when you do something)
 | Date | What | Notes |
 |---|---|---|
+| 2026-11-18 | Part A steps 1-5 done; Tailscale key expiry disabled; stack start (B) in progress | GPU test and app setup pending |
 | 2026-11-17 | Checklist created | nothing done on the server yet |
