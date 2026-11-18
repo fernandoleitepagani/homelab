@@ -1,0 +1,16 @@
+# Ops stack: Homepage dashboard. Home Assistant is planned, not written.
+services:
+  homepage:
+    container_name: homepage
+    image: ghcr.io/gethomepage/homepage:latest
+    environment:
+      # Required: hostnames (with port) the dashboard may be opened from. Add the Tailscale IP or FQDN if you use them.
+      - HOMEPAGE_ALLOWED_HOSTS=omarchy-tower:3002,localhost:3002
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ./homepage:/app/config # dashboard config, versioned in this repo
+    ports:
+      - 3002:3000 # http://omarchy-tower:3002 (3000 is Grafana)
+    restart: unless-stopped

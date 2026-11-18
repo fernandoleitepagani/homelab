@@ -1,0 +1,10 @@
+# STUB. Roles are empty placeholders; fill them one at a time and keep each idempotent.
+- name: Rebuild the homelab server
+  hosts: omarchy-tower
+  become: true
+  roles:
+    - ssh
+    - tailscale
+    - docker
+    - nvidia
+    - stacks

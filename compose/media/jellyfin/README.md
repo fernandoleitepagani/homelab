@@ -2,7 +2,7 @@
 
 Media server for movies and TV, with NVENC hardware transcoding on the RTX 3050 Ti. No music in this setup.
 
-**Status:** draft, tested on the laptop first. Not deployed to the server yet.
+**Status:** written; the file is validated with `docker compose config` but has not been run. Not deployed to the server yet.
 
 ## What the file does
 - `image: jellyfin/jellyfin` (official image), `restart: unless-stopped`.
@@ -17,9 +17,9 @@ Media server for movies and TV, with NVENC hardware transcoding on the RTX 3050 
 | `JELLYFIN_PublishedServerUrl` removed | The draft pointed at a domain that is not this server's; a wrong value misleads clients. Reached at `http://omarchy-tower:8096` (Tailscale MagicDNS) |
 | `extra_hosts` removed | Only needed for the healthcheck in host network mode, which is not used |
 | Config and cache in `/srv/data/jellyfin/` | Metadata and cache grow large; they belong on the 2 TB disk, not the 128 GB system disk |
-| Media mounted read-write (user choice) | Movies must be deletable from the Jellyfin interface. Tradeoff: a bug or compromise in Jellyfin could delete the library, so the library must be in the restic backups |
+| Media mounted read-write (user choice) | Movies must be deletable from the Jellyfin interface. Tradeoff: a bug or compromise in Jellyfin could delete the library, and nothing currently backs the library up |
 | Official image, not LinuxServer | Simplicity. `PUID/PGID` apply only to LinuxServer images; use `user: "<uid>:<gid>"` to avoid running as root |
-| No custom hostname | Not needed. For later: `tailscale serve --bg 8096` (HTTPS) or a Pi-hole local DNS record in the `network` stack |
+| No custom hostname | Not needed. For later: `tailscale serve --bg 8096` (HTTPS) |
 
 ## Notes
 - Libraries inside the container are `/movies` and `/tv_shows`, which are `/srv/media/movies` and `/srv/media/tv_shows` on the host. Radarr and Sonarr must use the same host folders as their root folders (`/data/movies`, `/data/tv_shows` inside their containers) so imports are hardlinks.

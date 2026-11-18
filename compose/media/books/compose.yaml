@@ -3,11 +3,10 @@ services:
   audiobookshelf:
     image: ghcr.io/advplyr/audiobookshelf:latest
     container_name: audiobookshelf
+    user: ${PUID}:${PGID}
     restart: unless-stopped
     environment:
       - TZ=${TZ}
-      - AUDIOBOOKSHELF_UID=${PUID}
-      - AUDIOBOOKSHELF_GID=${PGID}
     volumes:
       - /srv/data/audiobookshelf/config:/config
       - /srv/data/audiobookshelf/metadata:/metadata
@@ -19,7 +18,7 @@ services:
   # Ebook library (OPDS, Kindle/KOReader sync). Anything dropped in the ingest folder is
   # imported into the library automatically, then removed from ingest.
   calibre-web-automated:
-    image: crocodilus/calibre-web-automated:latest
+    image: crocodilestick/calibre-web-automated:latest
     container_name: calibre-web-automated
     restart: unless-stopped
     environment:

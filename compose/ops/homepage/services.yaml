@@ -1,0 +1,63 @@
+# Links to every service, over Tailscale (MagicDNS name omarchy-tower). No secrets here.
+# Docs: https://gethomepage.dev/configs/services/
+- Media:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: http://omarchy-tower:8096
+        description: Movies and TV
+    - Seerr:
+        icon: jellyseerr.png
+        href: http://omarchy-tower:5055
+        description: Requests
+    - Sonarr:
+        icon: sonarr.png
+        href: http://omarchy-tower:8989
+        description: TV automation
+    - Radarr:
+        icon: radarr.png
+        href: http://omarchy-tower:7878
+        description: Movie automation
+    - Prowlarr:
+        icon: prowlarr.png
+        href: http://omarchy-tower:9696
+        description: Indexers
+    - Bazarr:
+        icon: bazarr.png
+        href: http://omarchy-tower:6767
+        description: Subtitles
+    - qBittorrent:
+        icon: qbittorrent.png
+        href: http://omarchy-tower:8080
+        description: Downloads
+
+- Books:
+    - Audiobookshelf:
+        icon: audiobookshelf.png
+        href: http://omarchy-tower:13378
+        description: Audiobooks and podcasts
+    - Calibre-Web-Automated:
+        icon: calibre-web.png
+        href: http://omarchy-tower:8083
+        description: Ebooks
+
+- Files:
+    - Nextcloud:
+        icon: nextcloud.png
+        href: http://omarchy-tower:8082
+        description: Files, notes, calendar, contacts, tasks
+
+- Photos:
+    - Immich:
+        icon: immich.png
+        href: http://omarchy-tower:2283
+        description: Photos and videos
+
+- Network and monitoring:
+    - Grafana:
+        icon: grafana.png
+        href: http://omarchy-tower:3000
+        description: Dashboards
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: http://omarchy-tower:3001
+        description: Uptime monitoring

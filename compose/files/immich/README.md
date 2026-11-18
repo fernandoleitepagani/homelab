@@ -1,6 +1,6 @@
 # files/immich
 
-Immich: photo and video library (phone auto-upload, face/object search, albums, maps). Chosen over Nextcloud (see `../../README.md`).
+Immich: photo and video library (phone auto-upload, face/object search, albums, maps). Nextcloud runs alongside it for everything except photos (see `../../README.md`).
 
 **Status:** written (implementation order 1). Not deployed yet.
 
@@ -24,7 +24,7 @@ Based on the official compose file, with these changes: paths written directly, 
 - **Machine learning on the CPU:** the RTX 3050 Ti has 4 GB VRAM, shared with Jellyfin's transcoding. For GPU use, switch the ML image tag to `${IMMICH_VERSION:-release}-cuda` and add the NVIDIA device settings; try it only if CPU is too slow.
 - **`IMMICH_VERSION=release`:** latest stable (user choice). Immich moves fast and sometimes has breaking changes, so read release notes before `docker compose pull`. Pin a version in `.env` to freeze it.
 - **DB password in `.env`:** secret, git-ignored.
-- **Immich is not a backup.** Include `/srv/data/immich` (library and a database dump) in restic.
+- **Immich is not a backup**: deleting a photo in Immich deletes the file.
 
 ## Setup on the server
 ```

@@ -4,8 +4,6 @@
 *.pem
 *.key
 id_*
-*.tfstate*
-.terraform/
 *.retry
 secrets/
 data/

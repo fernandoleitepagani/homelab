@@ -2,7 +2,7 @@
 
 Docker's storage (`data-root`) moves from the default `/var/lib/docker` (128 GB system disk, encrypted) to `/srv/docker` on the 2 TB SSD. Reason: images, layers and volumes grow quickly and would fill the small system disk.
 
-`daemon.json` here is the target `/etc/docker/daemon.json`: the new `data-root` plus the `nvidia` runtime that Jellyfin needs. `nvidia-ctk runtime configure --runtime=docker` writes the same file, so merge, don't overwrite blindly (`cat /etc/docker/daemon.json` first).
+`daemon.json` here is the target `/etc/docker/daemon.json`: the new `data-root`, log rotation (`local` driver, 10 MB x 3 files per container, so chatty containers cannot fill the disk) and the `nvidia` runtime that Jellyfin needs. `nvidia-ctk runtime configure --runtime=docker` writes the same file, so merge, don't overwrite blindly (`cat /etc/docker/daemon.json` first).
 
 ## Migration (on the server, do it before deploying any stack)
 ```
@@ -18,5 +18,5 @@ docker run --rm hello-world
 Once it works and containers look right, remove the old copy: `sudo rm -rf /var/lib/docker` (only after checking `docker ps -a` and `docker images`).
 
 ## Notes
+- Log settings only apply to containers created after the change; recreate existing ones (`docker compose up -d --force-recreate`).
 - `/srv` must be mounted before Docker starts. It is a normal fstab mount, so this holds; if the disk ever fails to mount, Docker would silently create an empty `/srv/docker` on the system disk.
-- Keep `/srv/docker` out of the restic backups (images are re-pullable); back up `/srv/data` and `/srv/media`.

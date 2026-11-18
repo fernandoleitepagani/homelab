@@ -23,3 +23,6 @@
 
 ## If Tailscale is ever blocked on campus (not needed so far)
 DERP over 443 usually works. Fallbacks, in order: phone hotspot, own DERP relay on a VPS, sshd on 443 or reverse tunnel to a VPS.
+
+## Key expiry
+Tailscale device keys expire (the default is about 180 days) and an expired device drops off the tailnet until it re-authenticates. Disable it per device, in the admin console: https://login.tailscale.com/admin/machines > the device's `...` menu > **Disable key expiry**. Do it for the server (done), the laptop and the phone. It cannot be changed from the command line.

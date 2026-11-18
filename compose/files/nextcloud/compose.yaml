@@ -1,0 +1,59 @@
+# Nextcloud: official image (Apache) + Postgres + Redis + a cron container, served over plain HTTP.
+# (All-in-One was rejected: it requires a valid domain and HTTPS. See README.md.)
+name: nextcloud
+
+services:
+  db:
+    container_name: nextcloud_db
+    # Pinned to a major version on purpose: `latest` would eventually jump Postgres majors and break the data dir.
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=nextcloud
+      - POSTGRES_USER=nextcloud
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD} # from .env
+    volumes:
+      - /srv/data/nextcloud/db:/var/lib/postgresql/data
+
+  redis:
+    container_name: nextcloud_redis
+    image: redis:alpine
+    restart: unless-stopped
+
+  app:
+    container_name: nextcloud
+    image: nextcloud:latest
+    restart: unless-stopped
+    depends_on:
+      - db
+      - redis
+    environment:
+      - TZ=${TZ}
+      - POSTGRES_HOST=db
+      - POSTGRES_DB=nextcloud
+      - POSTGRES_USER=nextcloud
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=redis
+      - NEXTCLOUD_ADMIN_USER=${NEXTCLOUD_ADMIN_USER} # created on first start only
+      - NEXTCLOUD_ADMIN_PASSWORD=${NEXTCLOUD_ADMIN_PASSWORD}
+      - NEXTCLOUD_TRUSTED_DOMAINS=* # accept any host name or IP (hostname, LAN IP, Tailscale IP); first start only
+    volumes:
+      - /srv/data/nextcloud/html:/var/www/html # app, config.php, installed apps
+      - /srv/data/nextcloud/data:/var/www/html/data # user files
+    ports:
+      - 8082:80 # http://omarchy-tower:8082
+
+  # Runs Nextcloud's background jobs every 5 minutes. Switch "Background jobs" to Cron in the admin settings.
+  cron:
+    container_name: nextcloud_cron
+    image: nextcloud:latest
+    restart: unless-stopped
+    entrypoint: /cron.sh
+    depends_on:
+      - db
+      - redis
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - /srv/data/nextcloud/html:/var/www/html
+      - /srv/data/nextcloud/data:/var/www/html/data

@@ -1,0 +1,21 @@
+# Docs: https://gethomepage.dev/configs/settings/
+title: Homelab
+headerStyle: clean
+theme: dark
+color: slate
+layout:
+  Media:
+    style: row
+    columns: 4
+  Books:
+    style: row
+    columns: 2
+  Files:
+    style: row
+    columns: 1
+  Photos:
+    style: row
+    columns: 1
+  Network and monitoring:
+    style: row
+    columns: 3

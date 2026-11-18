@@ -22,7 +22,8 @@ Audiobookshelf (audiobooks, podcasts) and Calibre-Web-Automated (ebooks). Small 
 ## Choices and reasons
 - Audiobooks and podcasts have their own folders under `/srv/media`, so podcast downloads never mix into the Calibre library.
 - Books use `books/library` plus `books/ingest`, keeping the watch folder on the same filesystem as the library.
-- `PUID`/`PGID` come from `.env`. Audiobookshelf uses `AUDIOBOOKSHELF_UID/GID`, CWA uses `PUID/PGID`, because each image handles users differently.
+- `PUID`/`PGID` come from `.env`. Audiobookshelf uses a `user:` directive (as in its official compose file; it has no PUID/PGID support), CWA uses `PUID/PGID` environment variables.
+- Verified against upstream: the CWA image is `crocodilestick/calibre-web-automated` (an earlier draft had a wrong name), and its `/config`, `/cwa-book-ingest` and `/calibre-library` volumes match its README.
 - Images use `latest` (user choice). The CWA book downloader (a separate project) is not included.
 
 ## Setup on the server
