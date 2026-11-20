@@ -12,6 +12,7 @@ See `server-plan.md` for the full rationale.
 - Implementation order: Immich first, then the rest.
 - Dropped: Caddy, Samba, FileBrowser, FreshRSS (no replacements for now), Lidarr, Navidrome (no music), NZBGet (no usenet).
 - Added: Uptime Kuma (in `network`, written), Homepage (in `ops`, written).
+- Home Assistant: stack kept in `ops/homeassistant` and deployed; finishing its setup is not planned for now.
 - Updates are manual (`automation/scripts/update-stacks.sh`, `runbooks/update-stacks.md`); Omarchy updates are out of scope there.
 - Runbooks written; `runbooks/server-prep.md` is a living checklist.
 - VPN: Gluetun stays commented out for now; qBittorrent runs without a VPN.

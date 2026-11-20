@@ -44,6 +44,7 @@ For each: `cd` into the folder, `docker compose config`, `docker compose up -d`,
 - [x] **5. Books** (`compose/media/books`): Audiobookshelf 13378, Calibre-Web-Automated 8083.
 - [x] **6. Uptime Kuma** (`compose/network`): `http://omarchy-tower:3001`.
 - [x] **7. Homepage** (`compose/ops`): `http://omarchy-tower:3000`.
+- [x] **8. Home Assistant** (`compose/ops/homeassistant`): `http://omarchy-tower:8123`. Deployed; onboarding and integrations not planned for now.
 
 ## C. Configure the apps after first start
 All done on 2026-11-18. Notes worth keeping (more in `compose/media/README.md`):

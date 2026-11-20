@@ -1,6 +1,6 @@
 # ops
 
-Homepage (dashboard).
+Homepage (dashboard). Home Assistant has its own stack in `homeassistant/`.
 
 **Status:** Homepage deployed.
 

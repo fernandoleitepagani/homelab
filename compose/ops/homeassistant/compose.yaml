@@ -1,0 +1,16 @@
+# Home Assistant (Container install: no Supervisor, no one-click add-ons).
+# Own stack: it uses host networking, so it does not share a Compose network with Homepage.
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    network_mode: host # needed for device discovery (mDNS/SSDP); `ports:` is ignored in this mode
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - /srv/data/homeassistant:/config # configuration, database, automations
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    # Not needed: privileged mode. USB dongles (Zigbee/Z-Wave) would need:
+    # devices:
+    #   - /dev/serial/by-id/<your-dongle>:/dev/ttyUSB0
