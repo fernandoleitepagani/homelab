@@ -36,12 +36,7 @@ Goal: work on the server most of the time. The laptop is a terminal.
 - Connect with `ssh omarchy-tower`, then `tmux` and Claude Code. Sessions survive disconnects.
 
 ### Dotfiles
-- chezmoi: dotfiles live in a **separate repository** (not this one), applied to the laptop and the server and into dev containers. Version only config you changed on purpose, so Omarchy updates do not conflict.
-
-### Dev containers
-- The standard is the Dev Container spec (`devcontainer.json`, containers.dev), supported by VS Code Dev Containers, GitHub Codespaces and the reference `devcontainer` CLI.
-- Chosen implementation: `devcontainer.json` + the `devcontainer` CLI on the server (headless, scriptable, runs on Docker). DevPod is unmaintained, so avoid it.
-- One dev container per project holds that project's toolchain. It also acts as the agent sandbox (see below).
+- chezmoi: dotfiles live in a **separate repository** (not this one), applied to the laptop and the server. Version only config you changed on purpose, so Omarchy updates do not conflict.
 
 
 ## Cloud agents
@@ -50,19 +45,13 @@ Goal: offload work to the server, close the laptop, collect results later.
 - Run Claude Code in tmux on the server over SSH. Detach, close the laptop, reattach later with `tmux attach`.
 - Handoff from laptop to server: commit to a WIP branch, push, write `HANDOFF.md`, start a new session on the server.
 
-### Agent isolation
-- Run agents inside the project's dev container (Docker), not on the host.
-- Mount only the repo. Do not mount media or `.env` files with other secrets.
-- Use a scoped GitHub token (push to branches, no admin). The agent pushes a branch, and the result is reviewed as a PR.
-- Avoid skipping permission prompts on the host. Unattended runs belong in the container.
 
 ## Container tooling: when to use which
 | Tool | Role here | Use it for |
 |---|---|---|
 | Docker + Compose | Runtime for all services | Jellyfin, arr stack, Immich, etc. |
-| Dev containers | Dev environments on top of Docker | Per-project toolchains and agent sandboxes. A spec, not a runtime. |
 
-Rule: Docker for services, dev containers for projects.
+Rule: Docker for services.
 
 
 ## Decisions
@@ -70,7 +59,7 @@ Rule: Docker for services, dev containers for projects.
 - OS: Omarchy.
 - SSH: key-only, reached over Tailscale. Everything else behind Tailscale.
 - Services run on Docker where possible.
-- Dev: the server is the main dev machine, reached over SSH (tmux), with dev containers per project.
+- Dev: the server is the main dev machine, reached over SSH (tmux).
 - Cloud agents: Claude Code in tmux.
 
 ## Future / not now

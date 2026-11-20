@@ -1,8 +1,8 @@
 # ops
 
-Homepage (dashboard, written) and Home Assistant (planned, not written).
+Homepage (dashboard). Home Assistant has its own stack in `homeassistant/`.
 
-**Status:** Homepage written, not deployed yet.
+**Status:** Homepage deployed.
 
 ## Homepage
 - Reachable at `http://omarchy-tower:3000`.
@@ -12,7 +12,7 @@ Homepage (dashboard, written) and Home Assistant (planned, not written).
 - Docker socket is not mounted (it would give the container control of Docker); add it later only if you want container status on the dashboard.
 
 ## Home Assistant
-On the plan, **not being implemented now**. When it is, it likely needs host networking for device discovery; decide that then.
+Own stack in `homeassistant/` (host networking). Written, not in use yet; see its README.
 
 ## Setup on the server
 ```

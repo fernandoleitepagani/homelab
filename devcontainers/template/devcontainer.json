@@ -1,7 +1,0 @@
-// STUB: per-project dev container (spec: containers.dev). Also the agent sandbox:
-// mount only the repo, no media and no other secrets.
-{
-  "name": "project",
-  "build": { "dockerfile": "Dockerfile" },
-  "remoteUser": "vscode"
-}

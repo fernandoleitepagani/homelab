@@ -2,7 +2,7 @@
 
 None of these is deployed. Each section says what it is, how it would fit this server, what to decide first and the risks. Facts about third-party projects come from their own pages and general knowledge; verify versions, image names and variables before writing compose files, as in `compose/README.md`.
 
-## 1. Home Assistant (stack: `compose/ops`)
+## 1. Home Assistant (stack: `compose/ops/homeassistant`, written)
 **What:** home automation hub: integrates smart devices (lights, plugs, sensors, TVs, phones) and runs automations.
 
 **Install method:** the **Container** install, `ghcr.io/home-assistant/home-assistant:stable`. It has no Supervisor, so no one-click add-ons (anything else runs as a normal service in this repo, which is fine). Config in `/srv/data/homeassistant:/config`, web UI on port 8123.
@@ -16,7 +16,7 @@ None of these is deployed. Each section says what it is, how it would fit this s
 
 **Decide first:** which devices you actually want to control, and where the server will live. Without devices there is little to automate.
 
-**Steps when ready:** write `compose/ops` additions (service + `/srv/data/homeassistant`), `mkdir` the data folder, start, open `:8123`, create the owner account, add integrations. Backup: copy `/srv/data/homeassistant` (it is small).
+**Status:** compose file written (`compose/ops/homeassistant/`) and in the update script. **Steps when ready:** see its README (`mkdir /srv/data/homeassistant`, `.env`, `docker compose up -d`, open `:8123`, create the owner account, add integrations). Backup: copy `/srv/data/homeassistant` (it is small).
 
 ## 2. AI memory server (stack: `compose/ai-memory`)
 **What:** [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory) (MIT). Long-term memory for AI coding agents: one Rust binary runs an MCP/HTTP server that owns a data directory (git-versioned markdown wiki as source of truth, raw transcripts, SQLite with full-text search and optional embeddings). Agents (Claude Code and many others) connect over MCP or the HTTP API and use hooks to capture sessions and fetch a brief at session start. This replaces the earlier "needs a spec" item.

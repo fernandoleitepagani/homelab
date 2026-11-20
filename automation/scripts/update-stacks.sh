@@ -11,6 +11,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 default_stacks=(
   compose/network
   compose/ops
+  compose/ops/homeassistant
   compose/media/jellyfin
   compose/media
   compose/media/books

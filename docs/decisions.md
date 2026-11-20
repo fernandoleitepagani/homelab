@@ -5,7 +5,7 @@ See `server-plan.md` for the full rationale.
 ## Settled
 - Server: gaming laptop, i5 11th gen, 32 GB RAM, RTX 3050 Ti (4 GB), WiFi only. OS on a 128 GB SSD; a 2 TB SSD is formatted and mounted at `/srv`.
 - OS: Omarchy. Update deliberately; it is rolling release.
-- Dotfiles: a separate repo managed with chezmoi, not tracked here. Dev container templates, shell functions and in-container setup live there (see `devcontainers-plan.md`).
+- Dotfiles: a separate repo managed with chezmoi, not tracked here.
 - Remote access: SSH (keys only) plus Tailscale. CGNAT checked; Tailscale works on the college WiFi, so no fallback is needed for now.
 - Docker `data-root` moves to `/srv/docker` on the 2 TB disk (`host/docker/`).
 - Compose: one `compose.yaml` per stack, written by hand. Layout and reasons in `compose/README.md`.
