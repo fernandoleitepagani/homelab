@@ -1,8 +1,8 @@
 # Server prep and deployment checklist (living document)
 
-**Keep this file current.** Tick a box and add a line to the log (part E) every time something is done on the server, and add new steps here when a new stack or setting is introduced. It doubles as the record of what the server really looks like.
+**Keep this file current.** Tick a box every time something is done on the server, and add new steps here when a new stack or setting is introduced. It doubles as the record of what the server really looks like.
 
-Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-17 (nothing below has been done on the server yet).
+Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-20.
 
 ## A. Server prep (do once, in order)
 
@@ -44,7 +44,6 @@ For each: `cd` into the folder, `docker compose config`, `docker compose up -d`,
 - [x] **5. Books** (`compose/media/books`): Audiobookshelf 13378, Calibre-Web-Automated 8083.
 - [x] **6. Uptime Kuma** (`compose/network`): `http://omarchy-tower:3001`.
 - [x] **7. Homepage** (`compose/ops`): `http://omarchy-tower:3000`.
-- [ ] **8. Home Assistant** (`compose/ops/homeassistant`, optional, not in use yet): `sudo mkdir -p /srv/data/homeassistant`, `cp .env.example .env`, `docker compose up -d`; `http://omarchy-tower:8123`. It is in the update script, so the first update run starts it.
 
 ## C. Configure the apps after first start
 All done on 2026-11-18. Notes worth keeping (more in `compose/media/README.md`):
@@ -64,16 +63,7 @@ All done on 2026-11-18. Notes worth keeping (more in `compose/media/README.md`):
 | Updates | `latest` tags: read `update-stacks.md` before updating |
 | LAN access | Optional ufw LAN rule (`host/README.md`); set passwords first, never on campus WiFi |
 | On hold | tmux and Claude Code on the server |
-| Later | AI-memory server, cloud gaming: plans in `docs/later-plans.md`; Home Assistant is written but not started |
+| In progress | Cloud gaming and desktop streaming: `host/streaming/README.md` |
+| Later | AI-memory server: plan in `docs/later-plans.md` |
 | Backup disk | 1 TB HDD on the server: empty it, format it, mount it (e.g. `/srv/backup`), then plan the backups |
 | Not planned for now | Samba, FileBrowser, FreshRSS, Syncthing, Caddy, Lidarr/Navidrome, NZBGet |
-
-## E. Log (newest first; add a line when you do something)
-| Date | What | Notes |
-|---|---|---|
-| 2026-11-20 | Home Assistant stack written (not deployed); dev containers and agent sandbox removed from the repo | |
-| 2026-11-18 | App setup (part C) finished; media chain works end to end | qBittorrent errored until its default save path was `/data/torrents`; two fake `.exe` releases deleted and blocklisted; Prowlarr asked for authentication on first run |
-| 2026-11-18 | Homepage reachable over Tailscale | Needed `ufw allow in on tailscale0` (Omarchy firewall blocks the web ports). Images had filled the OS disk: containerd storage moved to `/srv/containerd` (see `host/docker/README.md`). Nextcloud cron restarted after the containerd move |
-| 2026-11-18 | All seven stacks started and Up (B 1-7); Jellyfin GPU check passed (`nvidia-smi` works in the container) | Bazarr first pull timed out on lscr.io, worked on retry. App setup (C) pending |
-| 2026-11-18 | Part A steps 1-5 done; Tailscale key expiry disabled; stack start (B) in progress | GPU test and app setup pending |
-| 2026-11-17 | Checklist created | nothing done on the server yet |

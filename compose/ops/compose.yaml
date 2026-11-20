@@ -1,4 +1,4 @@
-# Ops stack: Homepage dashboard. Home Assistant is planned, not written.
+# Ops stack: Homepage dashboard.
 services:
   homepage:
     container_name: homepage

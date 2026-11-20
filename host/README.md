@@ -1,6 +1,6 @@
 # host
 
-Host setup files: SSH hardening (`ssh/`), power settings so the server stays awake (`power/`), and Docker's `daemon.json` with the data-root move, log rotation and NVIDIA runtime (`docker/`).
+Host setup files: SSH hardening (`ssh/`), power settings so the server stays awake (`power/`), Docker's `daemon.json` with the data-root move, log rotation and NVIDIA runtime (`docker/`), and the Sunshine/Moonlight setup (`streaming/`).
 
 ## Firewall (Omarchy ships `ufw`, active, deny incoming)
 Only SSH and a few ports are open by default, so the web apps time out until rules exist. Applied on the server:

@@ -11,9 +11,9 @@ See `server-plan.md` for the full rationale.
 - Compose: one `compose.yaml` per stack, written by hand. Layout and reasons in `compose/README.md`.
 - Implementation order: Immich first, then the rest.
 - Dropped: Caddy, Samba, FileBrowser, FreshRSS (no replacements for now), Lidarr, Navidrome (no music), NZBGet (no usenet).
-- Added: Uptime Kuma (in `network`, written), Homepage (in `ops`, written), Home Assistant (in `ops`; planned, not implemented now).
+- Added: Uptime Kuma (in `network`, written), Homepage (in `ops`, written).
 - Updates are manual (`automation/scripts/update-stacks.sh`, `runbooks/update-stacks.md`); Omarchy updates are out of scope there.
-- Runbooks written; `runbooks/server-prep.md` is a living checklist and log.
+- Runbooks written; `runbooks/server-prep.md` is a living checklist.
 - VPN: Gluetun stays commented out for now; qBittorrent runs without a VPN.
 - All images use `latest` (Immich's Redis and Postgres are digest-pinned as upstream requires).
 - Nextcloud for files, notes, calendar, contacts and tasks, installed with the official image + Compose over plain HTTP (All-in-One rejected: it requires a domain and HTTPS). Immich stays the photo app.
@@ -26,7 +26,6 @@ See `server-plan.md` for the full rationale.
 
 ## Open
 - AI-memory server: dealt with later (needs a spec).
-- Home Assistant: planned in `ops`, not implemented now.
 - VPN provider, when the VPN is enabled.
 
 ## 2026-11-18, first deployment

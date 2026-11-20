@@ -34,7 +34,6 @@
 ## Device integration
 | Service | Notes |
 |---|---|
-| Home Assistant | Smart home and device automation. Planned, not implemented now (see `compose/ops`) |
 | Tailscale | Already in use for reaching everything |
 | KDE Connect / GSConnect | Phone-to-laptop notifications and file sharing on the same network, not a server |
 

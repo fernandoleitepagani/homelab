@@ -12,4 +12,4 @@ See `runbooks/server-prep.md` for the living checklist and log of what is actual
 - [x] Deploy in order: Immich first, then Nextcloud, Jellyfin, media, books, Uptime Kuma, Homepage
 - [x] Configure the apps after first start
 - [x] Tailscale: disable key expiry on the laptop and phone
-- [ ] Later (plans in `later-plans.md`): Home Assistant, AI-memory server, cloud gaming; VPN for qBittorrent; backups
+- [ ] Later (plans in `later-plans.md`): AI-memory server, cloud gaming; VPN for qBittorrent; backups

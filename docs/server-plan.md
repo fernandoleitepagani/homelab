@@ -23,7 +23,6 @@ Status: SSH and Tailscale are done; the Docker Compose stacks are written and wa
 ## Ops (minimal)
 - Homepage: dashboard
 - Uptime Kuma (in the `network` stack)
-- Home Assistant (planned, not implemented now)
 
 ## Access and networking
 - SSH: key-only. In `sshd_config`: `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `PermitRootLogin no`, `AllowUsers <user>`. Keep the private key on the laptop, protected by a passphrase and ssh-agent.
