@@ -22,26 +22,35 @@ docker exec -u www-data nextcloud php occ status
 ```
 
 ## 2. Rebuild the image store
-Bind-mounted data and named volumes are kept. This causes downtime and re-downloads every image.
+Done successfully on 2026-11-26. Bind-mounted data and named volumes are kept. This causes downtime and re-downloads every image.
 
-1. Dump the databases first (nothing else backs them up). Store the dumps outside Docker's folders and check that they are not empty:
+1. Back up into a private folder on another filesystem than Docker's (it will contain secrets; never commit it):
    ```
-   mkdir -p ~/db-dumps && chmod 700 ~/db-dumps
-   docker exec nextcloud_db pg_dump -U nextcloud nextcloud > ~/db-dumps/nextcloud.sql
-   docker exec immich_postgres sh -c 'pg_dumpall -U "$POSTGRES_USER"' > ~/db-dumps/immich.sql
+   umask 077; mkdir -p ~/docker-repair-backup && cd ~/docker-repair-backup
+   docker exec nextcloud_db pg_dump -U nextcloud nextcloud | gzip > nextcloud.sql.gz
+   docker exec immich_postgres sh -c 'pg_dumpall -U "$POSTGRES_USER"' | gzip > immich.sql.gz
+   docker inspect $(docker ps -aq) > containers-inspect.json      # image digests and settings of every container
+   docker images --digests > images.txt
    ```
-2. Images are `latest`, so this is also an update: follow the Immich notes in `update-stacks.md`, and check that Nextcloud moves by at most one major version.
-3. Remove **all** containers and images: `make down`, then `docker compose down` in any other project (`docker ps -a` must be empty). Then `docker system prune -a`. **Never add `--volumes`**, and never use `down -v`. Images built locally cannot be pulled again; check `docker images` first.
-4. Check that no snapshots remain: `sudo ctr -n moby snapshots ls` should list none. If some remain, find what still uses them before going on.
-5. Reset the now-empty store:
+   Check each dump ends with "dump complete". Archive any named volume you care about. For projects whose compose file is missing, `containers-inspect.json` is the only record of their settings.
+2. To repair without upgrading, check that each image digest in use can still be downloaded: `docker buildx imagetools inspect <repo>@<digest>`. Images built locally cannot be pulled again.
+3. Remove all containers and images. **Never add `--volumes`**, and never use `down -v`:
    ```
-   sudo systemctl stop docker docker.socket containerd
-   sudo chown -R root:root /srv/containerd
-   sudo chmod 711 /srv/containerd
-   sudo chown root:root /srv/lost+found && sudo chmod 700 /srv/lost+found
+   docker stop $(docker ps -aq) && docker rm $(docker ps -aq)
+   docker system prune -a && docker builder prune -a
+   sudo ctr -n moby snapshots ls     # must list nothing; if not, stop here
+   ```
+4. Reset ownership while the daemons are stopped:
+   ```
+   sudo systemctl stop docker.socket docker containerd
+   findmnt -rno TARGET | grep -E '^/srv/(docker|containerd)'    # must print nothing
+   sudo chown -R -h root:root /srv/containerd
+   sudo find /srv/docker -xdev -path '/srv/docker/volumes/*/_data' -prune -o -exec chown -h root:root {} +
+   sudo chown root:root /srv /srv/lost+found && sudo chmod 755 /srv && sudo chmod 700 /srv/lost+found
    sudo systemctl start containerd docker
    ```
-6. `make up`, then run the check script and `docker ps`.
+5. Fix named volumes separately: give each back to the user its image runs as (`docker run --rm --entrypoint id <image> <user>`; check before removing the image, and do not guess).
+6. Pull each image by the saved digest and re-tag it with the name used in compose (`docker pull repo@digest && docker tag repo@digest repo:tag`), then `make up`. A plain `make up` without this step upgrades the `latest` images (read `update-stacks.md` first).
+7. Verify: `automation/scripts/check-ownership.sh`, `docker ps`, open each service, and after 5 minutes check that Nextcloud's cron has run (`docker exec -u www-data nextcloud php occ setupchecks`).
 
-## 3. Named volumes
-Look with `sudo ls -ln /srv/docker/volumes/*/_data`. If they belong to uid 1000, give them back to the user that the owning image runs as (for the Supabase database: check with `docker run --rm --entrypoint id <image> postgres`). Do not guess the uid.
+The old Supabase project on this server is no longer used (2026-11-26) and was not restored.
