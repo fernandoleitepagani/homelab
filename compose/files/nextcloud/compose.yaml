@@ -42,6 +42,13 @@ services:
       - /srv/data/nextcloud/data:/var/www/html/data # user files
     ports:
       - 8082:80 # http://omarchy-tower:8082
+    # Without this, a broken Nextcloud (HTTP 503) still shows as "Up". status.php fails then.
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/status.php"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 5m
 
   # Runs Nextcloud's background jobs every 5 minutes. Switch "Background jobs" to Cron in the admin settings.
   cron:

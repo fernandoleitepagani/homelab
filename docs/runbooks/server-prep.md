@@ -19,9 +19,10 @@ Legend: `[ ]` not done, `[x]` done. Last reviewed: 2026-11-20.
   sudo mkdir -p /srv/data/immich/{library,postgres,model-cache} /srv/data/uptime-kuma /srv/data/nextcloud/{db,html,data}
   sudo mkdir -p /srv/data/{jellyfin/config,jellyfin/cache,qbittorrent,prowlarr,sonarr,radarr,bazarr,seerr,audiobookshelf/config,audiobookshelf/metadata,calibre-web-automated}
   sudo mkdir -p /srv/media/{torrents,movies,tv_shows,audiobooks,podcasts} /srv/media/books/{library,ingest}
-  sudo chown -R $USER:$USER /srv/data /srv/media
-  sudo chown -R 33:33 /srv/data/nextcloud/html /srv/data/nextcloud/data   # Nextcloud runs as www-data (uid 33)
+  sudo chown $USER:$USER /srv/data/* /srv/data/immich/* /srv/data/jellyfin/* /srv/data/audiobookshelf/* /srv/media /srv/media/* /srv/media/books/*   # new, empty folders only; no -R
+  sudo chown 33:33 /srv/data/nextcloud/html /srv/data/nextcloud/data   # Nextcloud runs as www-data (uid 33)
   ```
+  **First setup only.** Never run `chown -R` on `/srv` or `/srv/data` (see `fix-ownership.md`).
   Do not change the ownership of `/srv/data/immich/postgres` after Immich has started (Postgres manages its own permissions; its container user is 999).
 - [x] **4. Create each stack's `.env`** from its `.env.example` (`.env` files are git-ignored; never commit them):
   ```

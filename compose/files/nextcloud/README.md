@@ -19,6 +19,8 @@ Nextcloud for files, notes, calendar, contacts and tasks. Immich stays the photo
 | `/srv/data/nextcloud/data` | `/var/www/html/data` | Your files. Owned by uid 33 |
 | `/srv/data/nextcloud/db` | Postgres data | Managed by the Postgres container |
 
+If `html` or `data` are not owned by uid 33, every page returns HTTP 503 while the container still shows "Up". See `docs/runbooks/fix-ownership.md`.
+
 ## Choices and reasons
 - **Official image with Compose, not All-in-One (AIO).** AIO's own docs say it requires a valid domain and HTTPS, and that IP-address or plain-HTTP access will not be supported. With no router access (no port forwarding) and no domain, AIO would need Tailscale HTTPS (`tailscale serve`). You chose plain HTTP, no domain, no extra setup, so the official image fits.
 - **Plain HTTP.** Nothing to configure for TLS. Over Tailscale, traffic is encrypted by WireGuard. **On the home WiFi it is not encrypted**, so passwords and files cross the LAN in clear; acceptable at home, but know it.
