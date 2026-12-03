@@ -1,0 +1,17 @@
+# AI Agent stack: Nous Research Hermes Agent (gateway + persistent memory).
+services:
+  hermes:
+    container_name: hermes-agent
+    image: nousresearch/hermes-agent:latest
+    environment:
+      - TZ=${TZ}
+    env_file:
+      - .env
+    volumes:
+      - /srv/data/hermes:/opt/data
+    ports:
+      - 9119:9119 # http://omarchy-tower:9119
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Reach other stacks (Nextcloud, Arr, HA) on the host
+    command: ["gateway", "run"]
+    restart: unless-stopped

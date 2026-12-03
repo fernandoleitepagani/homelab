@@ -4,7 +4,7 @@
 #   make ps | pull | down
 # Without STACK, the target runs on every stack, including Immich.
 .RECIPEPREFIX := >
-STACKS := compose/network compose/ops compose/ops/homeassistant compose/media/jellyfin compose/media compose/media/books compose/files/immich compose/files/nextcloud
+STACKS := compose/network compose/ops compose/ops/homeassistant compose/media/jellyfin compose/media compose/media/books compose/files/immich compose/files/nextcloud compose/ai-agent
 STACK ?=
 dirs = $(if $(STACK),$(STACK),$(STACKS))
 
