@@ -1,0 +1,19 @@
+# OpenBot stack: openbot-hub/openbot (multi-agent workspace + desktop/mobile sync).
+services:
+  openbot:
+    container_name: openbot
+    image: ghcr.io/openbot-hub/openbot:latest
+    environment:
+      - TZ=${TZ}
+    env_file:
+      - .env
+    security_opt:
+      - seccomp=./seccomp.json
+      - no-new-privileges:true
+    shm_size: 1g
+    stop_grace_period: 60s
+    volumes:
+      - /srv/data/openbot:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Reach Nextcloud, Uptime Kuma, Arr, etc.
+    restart: unless-stopped

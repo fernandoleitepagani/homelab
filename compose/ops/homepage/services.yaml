@@ -63,3 +63,7 @@
         icon: mdi-robot
         href: http://omarchy-tower:9119
         description: Personal agent gateway and memory
+    - OpenBot:
+        icon: mdi-robot-outline
+        href: https://openbot.run/app
+        description: Multi-agent workspace (openbot-hub)
