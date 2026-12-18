@@ -21,7 +21,6 @@ All services run as Docker Compose stacks. One folder per stack, one `compose.ya
 | `ops/` | Homepage | written | Homepage reads the other services |
 | `ops/homeassistant/` | Home Assistant | written, running | Own stack: host networking for device discovery. No further setup planned for now |
 | `ai-agent/` | Hermes Agent | written | Always-on personal agent gateway + persistent memory (`/srv/data/hermes`) |
-| `ai-memory/` | akitaonrails/ai-memory | later | Plan in `docs/later-plans.md` |
 
 Implementation order: **1. Immich**, then the other written stacks (Jellyfin, media, books, Uptime Kuma with `network`, Homepage last).
 

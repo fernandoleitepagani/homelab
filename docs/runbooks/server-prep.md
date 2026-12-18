@@ -65,7 +65,5 @@ All done on 2026-11-18. Notes worth keeping (more in `compose/media/README.md`):
 | Updates | `latest` tags: read `update-stacks.md` before updating |
 | LAN access | Optional ufw LAN rule (`host/README.md`); set passwords first, never on campus WiFi |
 | On hold | tmux and Claude Code on the server |
-| In progress | Cloud gaming and desktop streaming: `host/streaming/README.md` |
-| Later | AI-memory server: plan in `docs/later-plans.md` |
 | Backup disk | 1 TB HDD on the server: empty it, format it, mount it (e.g. `/srv/backup`), then plan the backups |
 | Not planned for now | Samba, FileBrowser, FreshRSS, Syncthing, Caddy, Lidarr/Navidrome, NZBGet |

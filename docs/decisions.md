@@ -26,7 +26,6 @@ See `server-plan.md` for the full rationale.
 - Image tags are `latest`, so updates are manual and can break things (see roadmap).
 
 ## Open
-- AI-memory server: dealt with later (needs a spec).
 - VPN provider, when the VPN is enabled.
 
 ## 2026-11-18, first deployment

@@ -12,7 +12,7 @@ Self-hosted home server: Docker Compose services behind Tailscale.
 | Path | Purpose |
 |---|---|
 | `host/` | SSH hardening, power settings, Docker daemon config, streaming (Sunshine) |
-| `compose/` | Service stacks (network, media, files, ops, ai-memory) |
+| `compose/` | Service stacks (network, media, files, ops, ai-agent) |
 | `automation/` | Jobs and scripts |
 
 Secrets live in untracked `.env` files; only `.env.example` is committed.

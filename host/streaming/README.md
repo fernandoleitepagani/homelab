@@ -2,7 +2,7 @@
 
 Cloud gaming and remote desktop: use the server as a PC from outside the home network. **Sunshine** (host) streams the Hyprland desktop with the NVIDIA hardware encoder; **Moonlight** (client) plays it. All traffic goes over Tailscale. This runs on the host, not in Docker (it needs the GPU, input devices and the desktop session).
 
-**Status:** in progress. Sources used: Sunshine/Moonlight docs and community write-ups ([Omarchy discussion #179](https://github.com/basecamp/omarchy/discussions/179), [sunshine-hyprland-virtual-display](https://github.com/jhonsnake/sunshine-hyprland-virtual-display), [Moonlight setup guide](https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide)). Package names, option names and ports were not verified on this machine: confirm against `pacman -Ss sunshine` and Sunshine's own docs.
+**Status:** running (not currently in use). Sources used: Sunshine/Moonlight docs and community write-ups ([Omarchy discussion #179](https://github.com/basecamp/omarchy/discussions/179), [sunshine-hyprland-virtual-display](https://github.com/jhonsnake/sunshine-hyprland-virtual-display), [Moonlight setup guide](https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide)). Package names, option names and ports were not verified on this machine: confirm against `pacman -Ss sunshine` and Sunshine's own docs.
 
 ## Constraints
 - **Display:** Sunshine captures through KMS/DRM, which expects a connected display. Options, simplest first: (1) lid open with the laptop screen on; (2) an HDMI dummy plug; (3) a Hyprland headless output (see the project above; fragile, and a black frame after suspend is a known issue).
