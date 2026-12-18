@@ -5,9 +5,17 @@ Multi-agent setup for **Hermes Agent** (`compose/ai-agent`), modeled after Laure
 ---
 
 ## Current Status (Live)
-- **Active profiles (4):** `Chief of Staff` (`default`), `bot-architect`, `personal-assistant`, `engineering-lead` (all running on the multiplexed gateway with `hermes-mobile-app-connector`).
-- **Active cron jobs (1):** `weekly-bot-audit` (`0 20 * * 0`, `America/Sao_Paulo`, `--skill bot-architect`, `--deliver bot-chat`, `--continuity`).
-- **Connected providers:** Anthropic OAuth (Claude Pro/Max subscription, shared across all profiles) + OpenCode Go.
+- **Active profiles (12):** `Chief of Staff` (`default`), `bot-architect`, `personal-assistant`, `engineering-lead`, `code-janitor`, `pr-reviewer`, `idea-scout`, `news-briefing`, `cs-study-manager`, `homelab-sysadmin`, `freelance-scout`, `career-scout` (all running on the multiplexed gateway with `hermes-mobile-app-connector`).
+- **Scheduled cron jobs (7):**
+  - `morning-briefing` (`30 6 * * *` → `Chief of Staff`)
+  - `daily-news-briefing` (`30 6 * * *` → `news-briefing`)
+  - `daily-homelab-check` (`0 8 * * *` → `homelab-sysadmin`)
+  - `freelance-scout-loop` (`0 10,16 * * 1-5` → `freelance-scout`)
+  - `evening-wrapup` (`30 21 * * *` → `Chief of Staff`)
+  - `weekly-bot-audit` (`0 20 * * 0` → `bot-architect`)
+  - `night-shift-janitor` (`0 2 * * *` → `code-janitor`, **paused** until GitHub is connected)
+- **Connected providers:** Anthropic OAuth (Claude Pro/Max subscription, shared across all 12 profiles) + OpenCode Go.
+- **Pending connections:** GitHub, Nextcloud (`http://host.docker.internal:8082`), Uptime Kuma (`http://host.docker.internal:3001`), optional web search key.
 
 ---
 
