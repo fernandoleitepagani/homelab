@@ -15,5 +15,6 @@ services:
       - 9119:9119 # http://omarchy-tower:9119
     extra_hosts:
       - "host.docker.internal:host-gateway" # Reach other stacks (Nextcloud, Arr, HA) on the host
+    shm_size: 1g # For isolated headless Chromium (browser_exec)
     command: ["gateway", "run"]
     restart: unless-stopped
