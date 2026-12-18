@@ -1,2 +1,8 @@
-# Homepage writes runtime logs into its config folder.
+# Homepage writes runtime logs and default config stubs into its config folder.
 logs/
+bookmarks.yaml
+custom.css
+custom.js
+docker.yaml
+kubernetes.yaml
+proxmox.yaml
