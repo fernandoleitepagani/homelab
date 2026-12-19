@@ -14,6 +14,8 @@ services:
     stop_grace_period: 60s
     volumes:
       - /srv/data/openbot:/data
+      - /home/fernandoleitepagani:/host/home
+      - /srv:/host/srv
     extra_hosts:
       - "host.docker.internal:host-gateway" # Reach Nextcloud, Uptime Kuma, Arr, etc.
     restart: unless-stopped
