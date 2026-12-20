@@ -5,7 +5,7 @@ services:
     image: ghcr.io/gethomepage/homepage:latest
     environment:
       # Required: hostnames (with port) the dashboard may be opened from. Add the Tailscale IP or FQDN if you use them.
-      - HOMEPAGE_ALLOWED_HOSTS=omarchy-tower:3000,localhost:3000
+      - HOMEPAGE_ALLOWED_HOSTS=omarchy-tower:3000,localhost:3000,host.docker.internal:3000
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
